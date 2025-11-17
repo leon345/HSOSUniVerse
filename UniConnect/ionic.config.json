@@ -1,0 +1,7 @@
+{
+  "name": "UniConnect",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

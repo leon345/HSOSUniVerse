@@ -1,0 +1,26 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Status</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <img class="status-badge" src="assets/icon/status.png" alt="Status">
+  <!--ttps://www.flaticon.com/de/kostenloses-icon/dynamik_5526165?related_id=5526165-->
+  <ion-list>
+    <ion-item
+      *ngFor="let status of statusesWithNames$ | async; trackBy: trackById"
+      button="true"
+      (click)="onStatusClick(status.id)">
+
+      <ion-label>
+        <h2>{{ status.displayName }}</h2>
+        <p>{{ status.text }}</p>
+        <p>Stimmung: {{ status.mood }}</p>
+        <p *ngIf="status.distanceMeters">
+          Entfernung: {{ (status.distanceMeters / 1000) | number:'1.1-1' }} km
+        </p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+</ion-content>

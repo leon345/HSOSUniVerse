@@ -1,0 +1,78 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function authed() { return request.auth != null; }
+
+    // Nutzerprofile: jeder eingeloggte darf lesen, nur der Besitzer darf schreiben
+    match /profiles/{uid} {
+      allow read:  if authed();
+      allow write: if authed() && request.auth.uid == uid;
+    }
+
+    // Status (Karte): lesen wenn eingeloggt, schreiben nur selbst
+    match /statuses/{uid} {
+      allow read:  if authed();
+      allow write: if authed() && request.auth.uid == uid;
+    }
+
+    // Freundesliste SYMMETRISCH:
+    match /friendships/{uid}/accepted/{friendUid} {
+      // Lesen: nur der Besitzer seiner Liste
+      allow read: if authed() && request.auth.uid == uid;
+
+      // Schreiben/Löschen: Besitzer ODER Freund (spiegeln erlaubt)
+      allow create, update, delete: if authed()
+        && (request.auth.uid == uid || request.auth.uid == friendUid)
+        // Nur erlaubte Felder, hier: since (ISO-String)
+        && request.resource.data.keys().hasOnly(['since'])
+        && (request.method != 'create' || (request.resource.data.since is string));
+    }
+
+
+    // KORREKTE StatusJoinRequests Rules
+    match /statusJoinRequests/{statusId} {
+      // Join Requests - Einzeldokument-Zugriff
+      match /requests/{requesterUid} {
+        allow read: if authed() && (
+          request.auth.uid == requesterUid ||  // Requester kann eigene Request lesen
+          request.auth.uid == statusId         // Status-Owner kann alle Requests lesen
+        );
+        allow create: if authed() && request.auth.uid == requesterUid;
+        allow update: if authed() && request.auth.uid == statusId;
+        allow delete: if authed() && (
+          request.auth.uid == statusId ||
+          request.auth.uid == requesterUid
+        );
+      }
+
+      // Join Requests - Collection-Query (für watchJoinRequests)
+      match /requests {
+        allow list: if authed() && request.auth.uid == statusId;
+      }
+
+      // Participants - Einzeldokument-Zugriff
+      match /participants/{participantUid} {
+        allow read: if authed() && (
+          request.auth.uid == participantUid ||
+          request.auth.uid == statusId
+        );
+        allow create, update: if authed() && request.auth.uid == statusId;
+        allow delete: if authed() && (
+          request.auth.uid == statusId ||
+          request.auth.uid == participantUid
+        );
+      }
+
+      // Participants - Collection-Query (für watchParticipants)
+      match /participants {
+        allow list: if authed() && request.auth.uid == statusId;
+      }
+    }
+
+    // Alles andere bleibt zu
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}

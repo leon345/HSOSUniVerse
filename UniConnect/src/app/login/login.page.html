@@ -1,0 +1,50 @@
+<ion-content class="ion-padding">
+  <div class="wrap">
+    <div class="hero">
+      <img class="logo" src="assets/icon/login.png" alt="App-Logo"/>
+      <!--https://www.flaticon.com/de/kostenloses-icon/freundschaft_2058258?term=freundschaft&page=1&position=1&origin=search&related_id=2058258-->
+      <h1>UniVerse</h1>
+      <p class="subtitle">
+        Verabrede dich, teile deinen Status und finde Freunde in der Nähe.
+      </p>
+    </div>
+
+    <ion-card class="card">
+      <ion-card-header>
+        <ion-card-title>Mit GitHub anmelden</ion-card-title>
+        <ion-card-subtitle>Kein Passwort, keine Registrierung – einfach GitHub.</ion-card-subtitle>
+      </ion-card-header>
+
+      <ion-card-content>
+        <p class="hint">
+          Wir nutzen GitHub zur Anmeldung. Du kannst die Freigaben jederzeit in deinen GitHub-Einstellungen widerrufen.
+        </p>
+
+        <ion-button
+          expand="block"
+          color="dark"
+          size="large"
+          [disabled]="loading()"
+          (click)="loginWithGithub()"
+        >
+          {{ loading() ? 'Anmelden…' : 'Mit GitHub anmelden' }}
+        </ion-button>
+
+        <p class="error" *ngIf="error() as err">
+          {{ err }}
+        </p>
+
+      </ion-card-content>
+    </ion-card>
+
+    <div class="legal">
+      <small>
+        Mit Login stimmst du unseren
+        <a routerLink="/terms">Nutzungsbedingungen</a> &amp;
+        <a routerLink="/privacy">Datenschutz</a> zu.
+      </small>
+
+    </div>
+
+  </div>
+</ion-content>

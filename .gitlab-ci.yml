@@ -1,0 +1,52 @@
+image: node:22-alpine
+
+stages:
+  - build
+  - deploy
+
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "push"'
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - when: never
+
+default:
+  tags:
+    - docker
+    - hsos
+    - shared
+    - vm
+  before_script:
+    - apk add --no-cache bash git python3 make g++   # für ggf. native Module
+    - cd UniConnect
+    - node -v && npm -v
+    - npm ci
+    # Angular CLI lokal sicherstellen (falls nicht bereits im package.json)
+    - npm ls @angular/cli || npm i -D @angular/cli@latest
+    - npx ng version
+
+ionic_build:
+  stage: build
+  script:
+    - npm run build || npx -y -p @angular/cli@latest ng build
+  artifacts:
+    paths:
+      - UniConnect/dist/
+      - UniConnect/www/
+    expire_in: 1 hour
+
+
+
+firebase_deploy:
+  stage: deploy
+  script:
+    - npm i -g firebase-tools
+    - firebase deploy --token "$FIREBASE_TOKEN" --non-interactive
+  dependencies:
+    - ionic_build
+  environment:
+    name: production
+    url: https://u.leonseeger.de
+  only:
+    - main
+  when: on_success

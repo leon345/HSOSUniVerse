@@ -1,0 +1,204 @@
+.book-badge {
+  display: block;
+  width: 40px;
+  margin: 0 auto 10px;
+  opacity: 0.9;
+}
+
+.page {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
+.page-inner {
+  width: 100%;
+  max-width: 380px;         /* (360–420px) */
+  margin: 0 auto;
+  padding: 12px;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.name,
+.meta,
+.bio,
+.paper,
+.links {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  hyphens: auto;
+}
+
+.bio {
+  white-space: pre-wrap;
+}
+
+.badge-pill {
+  display: inline-block;
+  max-width: 100%;
+  white-space: normal;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/*
+.friendbook-card.book {
+  overflow: hidden;
+}*/
+
+.friendbook-controls {
+  .controls-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .actions-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 8px;
+    -webkit-overflow-scrolling: touch;
+    margin-top: 8px;
+    padding-bottom: 4px;
+  }
+}
+
+.actions-row > ion-button,
+.actions-row > ion-chip {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.book {
+  padding: 12px;
+}
+
+.book-swiper {
+  --swiper-pagination-bullet-inactive-color: #e5e5ea;
+  --swiper-pagination-color: var(--ion-color-primary);
+  --swiper-navigation-color: var(--ion-color-primary);
+}
+
+
+.avatar {
+  width: 110px;
+  height: 110px;
+  margin: 12px auto 8px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px dashed #0058ff;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, .08);
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.name {
+  font-family: var(--ion-font-family);
+  font-size: 28px;
+  margin: 8px 0;
+}
+
+.center {
+  text-align: center;
+}
+
+.qr-img {
+  width: 240px;
+  height: 240px;
+}
+
+.hint {
+  opacity: .7;
+  margin-top: 6px;
+}
+
+.empty {
+  text-align: center;
+  opacity: .7;
+  padding: 16px 0;
+}
+
+/* Damit die native Kamera sichtbar ist, wenn der WebView drüberliegt */
+body.scanner-active, body.scanner-active ion-content {
+  --background: transparent;
+  background: transparent !important;
+}
+
+/* Einfaches Ziel-Rahmen-Overlay */
+.scan-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.scan-overlay .aim {
+  position: absolute;
+  inset: 18% 10%;
+  border: 2px dashed rgba(255, 255, 255, 0.9);
+  border-radius: 12px;
+}
+
+swiper-container.book-swiper,
+.book-swiper {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+}
+
+swiper-container.book-swiper::part(wrapper) {
+  align-items: stretch;
+}
+
+swiper-slide {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  min-width: 0;
+}
+//Safarie iOS nur von den aktiven Slides anzeigen
+swiper-slide:not(.swiper-slide-active) .actions {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+}
+
+/* Card-Grid clickable + Overlay*/
+.book-swiper .swiper-wrapper,
+.book-swiper .swiper-slide,
+.book-swiper .page,
+.book-swiper .page-inner,
+.book-swiper .actions,
+.book-swiper ion-button { pointer-events: auto !important; }
+
+/* Flip-Schatten blocken nicht */
+.book-swiper .swiper-slide-shadow,
+.book-swiper .swiper-slide-shadow-left,
+.book-swiper .swiper-slide-shadow-right,
+.book-swiper .swiper-slide-shadow-top,
+.book-swiper .swiper-slide-shadow-bottom { pointer-events: none !important; }
+
+
+.actions-floating {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  z-index: 30;
+  pointer-events: auto !important;
+}
+
+
+
+@media (max-width: 600px) {
+  .actions {
+    right: 0.5rem;
+    top: 0.5rem;
+  }
+}

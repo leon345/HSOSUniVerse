@@ -1,0 +1,67 @@
+:host {
+  display: block;
+}
+
+.wrap {
+  min-height: 100dvh;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  gap: 16px;
+  align-items: start;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.hero {
+  text-align: center;
+  margin-top: 8vh;
+
+  .logo {
+    width: 72px;
+    height: 72px;
+    border-radius: 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  }
+
+  h1 {
+    margin: 0 0 4px 0;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+  }
+
+  .subtitle {
+    margin: 0;
+    opacity: 0.8;
+    line-height: 1.4;
+  }
+}
+
+.card {
+  margin-top: 12px;
+
+  ion-card-title {
+    font-weight: 700;
+  }
+
+  .hint {
+    opacity: 0.8;
+    margin-bottom: 14px;
+  }
+
+  .error {
+    margin-top: 12px;
+    color: var(--ion-color-danger);
+  }
+}
+
+.legal {
+  text-align: center;
+  margin-top: 8px;
+
+  small {
+    opacity: 0.6;
+  }
+}

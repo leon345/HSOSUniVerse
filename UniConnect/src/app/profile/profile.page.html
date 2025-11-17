@@ -1,0 +1,78 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/me"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Profil bearbeiten</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="ion-text-center ion-margin">
+    <img
+      [src]="me?.avatarSource === 'external' ? me?.avatarUrl : (me?.githubPhotoUrl || me?.avatarUrl || 'assets/unknown.jpg')"
+      alt="Avatar"
+      style="width:96px;height:96px;border-radius:50%;object-fit:cover;border:2px solid var(--ion-color-medium)"/>
+    <div class="ion-margin-top">
+      <ion-badge color="primary" *ngIf="me?.avatarSource === 'github'">GitHub</ion-badge>
+      <ion-badge color="tertiary" *ngIf="me?.avatarSource === 'external'">Externe URL</ion-badge>
+    </div>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="save()" novalidate>
+    <ion-list>
+      <ion-item>
+        <ion-label position="stacked">Anzeigename *</ion-label>
+        <ion-input formControlName="displayName" placeholder="Max Muster"></ion-input>
+      </ion-item>
+      <ion-note color="danger"
+                *ngIf="form.get('displayName')?.touched && form.get('displayName')?.hasError('required')">
+        Bitte Namen eingeben.
+      </ion-note>
+
+      <ion-item>
+        <ion-label position="stacked">Über mich</ion-label>
+        <ion-textarea formControlName="bio" auto-grow="true" maxlength="200" placeholder="wer bist du eigentlich?"></ion-textarea>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Profilbild-URL</ion-label>
+        <ion-input formControlName="avatarUrl" placeholder="https://…" inputmode="url"></ion-input>
+      </ion-item>
+      <ion-note color="medium">http(s)-URL, sonst leer lassen für GitHub-Avatar.</ion-note>
+
+      <ion-item>
+        <ion-label position="stacked">Song des Tages</ion-label>
+        <ion-input formControlName="spotifyUrl" placeholder="https://open.spotify.com/…" inputmode="url"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Ein Link deiner Wahl</ion-label>
+        <ion-input formControlName="linkUrl" placeholder="https://…" inputmode="url"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Titel deiner aktuellen Side-Quest?</ion-label>
+        <ion-input formControlName="sideQuestTitle" placeholder="Feenstaub finden"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Aktuelles Lieblingswort</ion-label>
+        <ion-input formControlName="favoriteWord" placeholder="fluffig"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Empfehlungen?</ion-label>
+        <ion-textarea formControlName="recommendations" auto-grow="true" maxlength="300" placeholder="Essen, Filme, Weisheiten …"></ion-textarea>
+      </ion-item>
+
+    </ion-list>
+
+    <ion-note color="danger" *ngIf="error">{{ error }}</ion-note>
+    <ion-note color="success" *ngIf="info">{{ info }}</ion-note>
+
+    <ion-button type="submit" expand="block" [disabled]="saving || form.invalid">
+      {{ saving ? 'Speichern…' : 'Speichern' }}
+    </ion-button>
+  </form>
+</ion-content>

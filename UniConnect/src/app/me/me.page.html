@@ -1,0 +1,119 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Mein Profil</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <img class="profile-badge" src="assets/icon/profile.png" alt="Profil-Deko">
+  <!--Quelle: https://www.flaticon.com/de/kostenloses-icon/gaste-buchen_6002945?term=freunde+buch&page=1&position=34&origin=search&related_id=6002945-->
+
+  <ng-container *ngIf="(user$ | async) as u">
+    <ng-container *ngIf="(profile$ | async) as p; else noProfile">
+
+      <div class="paper">
+
+        <!-- Kopfkarte mit Avatar/Name + schnelle Links -->
+        <ion-item lines="none" class="friendbook-card" style="margin-bottom:12px;">
+          <ion-avatar slot="start">
+            <img class="avatar-sticker" [src]="p?.avatarUrl || u.photoUrl || 'assets/avatar-placeholder.png'">
+          </ion-avatar>
+
+          <ion-label>
+            <h2 class="hand" style="margin:0 0 4px;">
+              {{ p?.displayName || u.displayName || u.email || 'Ich' }}
+            </h2>
+            <div>
+              <a class="badge-pill" *ngIf="p?.spotifyUrl as s" [href]="s" target="_blank" rel="noopener">Spotify</a>
+              <a class="badge-pill" *ngIf="p?.linkUrl as l" [href]="l" target="_blank" rel="noopener">Link</a>
+            </div>
+          </ion-label>
+
+          <ion-button fill="outline" size="small" [routerLink]="['/tabs/profile']">
+            Profil bearbeiten
+          </ion-button>
+        </ion-item>
+
+        <!-- Über mich -->
+        <div class="friendbook-card" style="margin-bottom:12px;">
+          <h3 class="section-title hand">Über mich</h3>
+          <p class="prewrap" style="margin-top:8px;">
+            {{ p?.bio || 'Noch nichts eingetragen.' }}
+          </p>
+        </div>
+
+        <!-- Details: Spotify, Link, Side-Quest, Lieblingswort, Empfehlungen, updatedAt -->
+        <div class="friendbook-card">
+          <h3 class="section-title hand">Details</h3>
+
+          <ion-list lines="none" style="margin-top:6px;">
+            <ion-item *ngIf="p?.spotifyUrl as s">
+              <ion-label>Spotify</ion-label>
+              <ion-note slot="end"><a [href]="s" target="_blank" rel="noopener">{{ s }}</a></ion-note>
+            </ion-item>
+
+            <ion-item *ngIf="p?.linkUrl as l">
+              <ion-label>Link</ion-label>
+              <ion-note slot="end"><a [href]="l" target="_blank" rel="noopener">{{ l }}</a></ion-note>
+            </ion-item>
+
+            <ion-item *ngIf="p?.sideQuestTitle as sq">
+              <ion-label>Side-Quest</ion-label>
+              <ion-note slot="end">{{ sq }}</ion-note>
+            </ion-item>
+
+            <ion-item *ngIf="p?.favoriteWord as fw">
+              <ion-label>Lieblingswort</ion-label>
+              <ion-note slot="end">{{ fw }}</ion-note>
+            </ion-item>
+          </ion-list>
+
+          <div class="paper" *ngIf="p?.recommendations" style="margin-top:8px;">
+            <strong>Empfehlungen</strong>
+            <div>{{ p.recommendations }}</div>
+          </div>
+
+          <div class="muted" *ngIf="p?.updatedAt" style="margin-top:6px;">
+            <small>Zuletzt aktualisiert: {{ p.updatedAt | date:'short' }}</small>
+          </div>
+        </div>
+
+      </div>
+    </ng-container>
+
+    <ng-template #noProfile>
+      <div class="paper">
+        <div class="friendbook-card">
+          <h2 class="hand" style="margin:0 0 8px;">Kein Profil gefunden</h2>
+          <p class="muted" style="margin:0 0 10px;">Leg dein Freundebuch jetzt an.</p>
+          <ion-button [routerLink]="['/first-start']">Jetzt ausfüllen</ion-button>
+        </div>
+      </div>
+    </ng-template>
+  </ng-container>
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+    <ng-container *ngIf="user$ | async as u;">
+      <ion-buttons slot="end" class="user-actions">
+        <ion-avatar class="mr-2">
+          <img [src]="u.photoUrl || 'assets/avatar-placeholder.png'"
+               [alt]="u.displayName || u.email || 'User'">
+        </ion-avatar>
+
+        <span class="name">{{ u.displayName || u.email || 'Eingeloggt' }}</span>
+
+        <ion-button class="logout"
+                    size="small"
+                    shape="round"
+                    fill="solid"
+                    color="danger"
+                    (click)="logout()">
+          <ion-icon name="log-out-outline" slot="start"></ion-icon>
+          <span class="label">Abmelden</span>
+        </ion-button>
+      </ion-buttons>
+    </ng-container>
+  </ion-toolbar>
+</ion-footer>

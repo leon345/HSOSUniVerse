@@ -1,0 +1,60 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Karte</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <img class="map-badge" src="assets/icon/map.png" alt="Map">
+  <div class="friendbook-card map-wrap" style="padding:0; overflow:hidden; margin-bottom:12px;">
+    <div id="map" role="img" aria-label="Interaktive Campuskarte"></div>
+
+
+    <div class="map-overlay bottom-right" aria-label="Eigene Status-Aktionen" >
+      <div class="actions">
+        <button type="button" class="ion-text-wrap"
+                [disabled]="!hasActiveStatus"
+                (click)="updateMyLocation()">Meinen Standort aktualisieren📍
+        </button>
+        <button type="button"
+                [disabled]="!hasActiveStatus"
+                class="danger ion-text-wrap"
+                (click)="stop()">Status entfernen
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!--<div class="ion-padding-top" aria-hidden="false">
+    <ion-item lines="none">
+      <ion-label class="ion-text-wrap" color="medium">
+        <p style="margin:0;font-size:13px;">
+          <strong>Hinweise:</strong>
+          Dein eigener Marker hat einen farbigen Rand. Freunde erscheinen mit ihrem Profilbild.
+          Status-Details (Text/Mood) siehst du im Popup nach Tipp auf den Marker.
+        </p>
+      </ion-label>
+    </ion-item>
+  </div>-->
+
+  <div class="friendbook-card paper" style="margin-bottom:12px;" aria-live="polite">
+    <ion-item lines="none">
+      <ion-label class="ion-text-wrap">
+        <h2 class="ion-text-semibold" style="margin: 0 0 4px;">Wie funktioniert die Karte?</h2>
+        <p style="margin:0;">
+          • <strong>Status erstellen/verschieben:</strong> Tippe auf die Karte → Dialog öffnet sich → Text/Mood wählen →
+          speichern.<br>
+          • <strong>Eigenen Status verwalten:</strong> Nutze die Buttons <em>in der Karte</em> unten rechts:
+          <em>„meinen Standort aktualisieren📍“</em> oder <em>„Status entfernen“</em>.<br>
+          • <strong>Kartenstil:</strong> Nutze die <em>OSM/OSM Hot</em>-Umschaltung <em>in der Karte</em> (oben links).
+          <br>
+          • <strong>Hinweise:</strong> Dein eigener Marker hat einen farbigen Rand. Freunde erscheinen mit ihrem
+          Profilbild.
+          Status-Details (Text/Mood) siehst du im Popup nach Tipp auf den Marker.
+        </p>
+      </ion-label>
+    </ion-item>
+  </div>
+
+</ion-content>

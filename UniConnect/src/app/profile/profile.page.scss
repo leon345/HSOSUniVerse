@@ -1,0 +1,14 @@
+.friendbook-card {
+  background: #fff;
+  border-radius: 18px;
+  border: 2px dashed #ffd1e6;
+  padding: 12px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .06);
+}
+
+
+:host {
+  .rounded-full {
+    border-radius: 9999px;
+  }
+}

@@ -1,0 +1,79 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <img class="title-logo" src="assets/icon/login.png" alt="Logo"/>
+      <!--Quelle: https://www.flaticon.com/de/kostenloses-icon/freundschaft_2058258?term=freundschaft&page=1&position=1&origin=search&related_id=2058258-->
+    </ion-buttons>
+    <ion-title>UniVerse</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="hero">
+    <div class="greet">
+      <img class="avatar" [src]="(auth.user$ | async)?.photoUrl || 'assets/avatar-placeholder.png'">
+      <div>
+        <h2>Hey {{ greetName$ | async }} {{ greetEmoji$ | async }}</h2>
+        <p>Schön dich zu sehen!</p>
+      </div>
+    </div>
+
+
+    <ion-card class="welcome-card paper-card">
+      <ion-card-header>
+        <ion-card-title>Willkommen bei UniVerse</ion-card-title>
+        <ion-card-subtitle>Was die App für dich macht</ion-card-subtitle>
+      </ion-card-header>
+      <ion-card-content>
+        <ul class="feature-list">
+          <li><strong>Status teilen & sehen:</strong> Sag, was du machst. Freunde sehen dich auf der Karte!</li>
+          <li><strong>Freundebuch:</strong> Seiten deiner Freunde sammeln</li>
+          <li><strong>Campuskarte:</strong> Finde Leute in der Nähe und trefft euch spontan!</li>
+          <li><strong>Profil:</strong> Zeig, wer du bist.</li>
+        </ul>
+        <p class="muted">Tipp: Starte in der Karte und setze deinen ersten Status 📍.</p>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>
+          <img class="status-icon" src="assets/icon/friends.png" alt="Status"/>
+          Deine Leute in der Nähe
+          <!--Quelle: https://www.flaticon.com/de/kostenloses-icon/freundschaft_3220788-->
+        </ion-card-title>
+      </ion-card-header>
+    </ion-card>
+
+
+    <div class="actions-grid">
+      <ion-card class="action" (click)="goTab2()" role="button" tabindex="0">
+        <h3>Standort & Status</h3>
+        <p>Teile, wo du bist</p>
+        <ion-ripple-effect></ion-ripple-effect>
+      </ion-card>
+
+      <ion-card class="action" (click)="goProfileEdit()" role="button" tabindex="0">
+        <h3>Profil bearbeiten</h3>
+        <p>Damit andere dich sehen!</p>
+        <ion-ripple-effect></ion-ripple-effect>
+      </ion-card>
+    </div>
+
+    <ion-card class="collab-card paper-card">
+      <ion-card-header>
+        <ion-card-title>
+          <img class="card-icon" src="assets/icon/unity.png" alt="Unity"/>
+          <!--https://www.flaticon.com/de/kostenloses-icon/zusammenarbeit_5065090?term=freundschaft&page=1&position=4&origin=search&related_id=5065090-->
+          Gemeinsam stärker
+        </ion-card-title>
+        <ion-card-subtitle>Verbinden, finden, verabreden</ion-card-subtitle>
+      </ion-card-header>
+      <ion-card-content>
+        <p>UniVerse bringt Menschen zusammen. Teile deinen Mood, entdecke, wer in der Nähe ist,
+          und tritt spontanen Aktivitäten bei!</p>
+      </ion-card-content>
+    </ion-card>
+
+  </div>
+</ion-content>

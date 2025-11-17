@@ -1,0 +1,77 @@
+.muted {
+  opacity: .7;
+}
+
+.prewrap {
+  white-space: pre-wrap;
+}
+
+.facts {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+
+.actions {
+  margin-top: 16px;
+}
+
+.logout-wrapper {
+  display: flex;
+  justify-content: center;
+  padding: 8px 0;
+}
+
+.logout {
+  --border-radius: 9999px;
+  --padding-start: 12px;
+  --padding-end: 14px;
+  --box-shadow: 0 4px 10px rgb(48, 111, 8);
+  height: 40px;
+  line-height: 30px;
+}
+
+.logout ion-icon {
+  font-size: 16px;
+}
+
+.logout .label {
+  font-weight: 600;
+}
+
+:host {
+  display: inline-flex;
+  align-items: center;
+}
+
+.mr-2 {
+  margin-right: 8px;
+}
+
+.name {
+  margin-right: 8px;
+  opacity: .85;
+}
+
+ion-avatar {
+  width: 35px;
+  height: 35px;
+}
+
+@media (max-width: 360px) {
+  .logout .label {
+    display: none;
+  }
+  .logout {
+    --padding-start: 8px;
+    --padding-end: 8px;
+    width: 36px;
+    justify-content: center;
+  }
+}
+
+.profile-badge {
+  display: block;
+  width: 40px;
+  margin: 0 auto 10px;
+  opacity: 0.9;
+}

@@ -1,0 +1,113 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Freundebuch</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <img class="book-badge" src="assets/icon/book.png" alt="Book">
+  <!--https://www.flaticon.com/de/kostenloses-icon/buch_207114?term=buch&page=1&position=15&origin=search&related_id=207114-->
+
+  <div class="friendbook-controls friendbook-card" style="margin-bottom:12px;">
+    <div class="controls-row">
+      <ion-searchbar placeholder="Nach Namen suchen…" (ionInput)="onSearch($event)"></ion-searchbar>
+    </div>
+    <div class="actions-row">
+      <ion-button size="small" (click)="showMyQr()">Mein QR</ion-button>
+      <ion-button size="small" fill="outline" (click)="scan()">
+        Freund hinzufügen
+      </ion-button>
+      <ion-chip *ngIf="pagesData?.length">
+        <ion-label>{{ pagesData.length }} Freund(e)</ion-label>
+      </ion-chip>
+    </div>
+  </div>
+
+  <!-- Mein QR -->
+  <div class="friendbook-card center" *ngIf="mode==='showQR'" style="margin-bottom:12px;">
+    <img [src]="qrDataUrl" alt="my-qr" class="qr-img">
+    <div class="hint">Lass andere deinen Code scannen, um dich hinzuzufügen.</div>
+    <ion-button fill="clear" (click)="mode='book'">Zurück</ion-button>
+  </div>
+
+  <div *ngIf="mode==='scan'" style="margin:0;padding:0;background:transparent;">
+    <video #webVideo playsinline muted autoplay
+           style="width:100%;height:auto;background:#000;display:block;border-radius:12px;"></video>
+    <div class="paper" *ngIf="scanInfo" style="margin-top:6px">{{ scanInfo }}</div>
+    <!-- <ion-button (click)="closeScanner()" style="margin-top:6px">Zurück</ion-button>-->
+  </div>
+
+  <div class="friendbook-card book" *ngIf="mode==='book'">
+    <swiper-container
+      effect="flip"
+      navigation="true"
+      pagination="true"
+      prevent-clicks="false"
+      prevent-clicks-propagation="false"
+      no-swiping="true"
+      no-swiping-class="swiper-no-swiping"
+      class="book-swiper">
+    <swiper-slide *ngFor="let p of pagesData">
+        <div class="page">
+          <div class="page-inner">
+            <div class="avatar">
+              <img [src]="p.avatarUrl || 'assets/avatar-placeholder.png'" alt="avatar">
+            </div>
+            <h2 class="name">{{ p.displayName || 'Unbekannt' }}</h2>
+
+            <div class="meta">
+              <div *ngIf="p.sideQuestTitle"><strong>Side-Quest:</strong> {{ p.sideQuestTitle }}</div>
+              <div *ngIf="p.favoriteWord"><strong>Lieblingswort:</strong> {{ p.favoriteWord }}</div>
+            </div>
+
+            <div class="bio paper" *ngIf="p.bio">
+              <strong>Über mich</strong>
+              <div>{{ p.bio }}</div>
+            </div>
+
+            <div class="links" *ngIf="p.spotifyUrl || p.linkUrl" style="margin:8px 0;">
+              <a *ngIf="p.spotifyUrl"
+                 class="badge-pill"
+                 [href]="p.spotifyUrl"
+                 target="_blank" rel="noopener">
+                Spotify
+              </a>
+              <a *ngIf="p.linkUrl"
+                 class="badge-pill"
+                 [href]="p.linkUrl"
+                 target="_blank" rel="noopener">
+                Link
+              </a>
+            </div>
+
+            <div class="paper" *ngIf="p.recommendations">
+              <strong>Empfehlungen</strong>
+              <div>{{ p.recommendations }}</div>
+            </div>
+
+            <div class="updated" *ngIf="p.updatedAt" style="margin-top:6px;">
+              <small>Zuletzt aktualisiert: {{ p.updatedAt | date:'short' }}</small>
+            </div>
+
+            <div class="actions actions-floating swiper-no-swiping">
+              <ion-button
+                size="small"
+                color="danger"
+                shape="round"
+                (pointerdown)="$event.stopPropagation(); $event.preventDefault(); confirmRemoveFriend(p.id)"
+                (click)="$event.stopPropagation()">
+                <ion-icon name="trash-outline"></ion-icon>
+              </ion-button>
+            </div>
+
+          </div>
+        </div>
+      </swiper-slide>
+    </swiper-container>
+
+    <div *ngIf="!pagesData?.length" class="empty">
+      Noch keine Freunde hinzugefügt. Nutze „Freund hinzufügen“.
+    </div>
+  </div>
+
+</ion-content>

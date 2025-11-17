@@ -1,0 +1,19 @@
+.status-badge {
+  display: block;
+  width: 40px;
+  margin: 0 auto 10px;
+  opacity: 0.9;
+}
+
+ion-content {
+  background: #fff8f0;
+  font-family: 'Comic Sans MS', cursive;
+
+  .preview {
+    margin-top: 20px;
+    padding: 10px;
+    background: #fff0f6;
+    border: 2px dashed #ff8ab8;
+    border-radius: 12px;
+  }
+}

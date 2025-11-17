@@ -1,0 +1,34 @@
+// For information on how to create your own theme, please see:
+// http://ionicframework.com/docs/theming/
+:root {
+  --ion-font-family: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Apple Color Emoji","Segoe UI Emoji";
+  //andere Option:
+  // --ion-font-family: "Caveat", "Patrick Hand", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* --- Grün/Rot Palette (freundebuchig) --- */
+  --ion-color-primary:            #6fbf49;
+  --ion-color-primary-contrast:   #ffffff;
+
+  --ion-color-secondary:          #cc0000;
+  --ion-color-secondary-contrast: #1a1a1a;
+
+  --ion-color-tertiary:           #ffd36e;
+  --ion-color-tertiary-contrast:  #1a1a1a;
+
+  --ion-color-success:            #58c77b;
+  --ion-color-warning:            #f6c343;
+  --ion-color-danger:             #ff6b6b;
+  --ion-color-medium: #87adbc;
+  --ion-color-light:              #f6fbf4;
+
+  /* Freundebuch-Karten */
+  --friendbook-card-bg: #f4ffe6;
+  --friendbook-card-border:#607c3c;
+  --friendbook-shadow: 0 10px 28px #addca9;
+}
+
+/* Typo Größen etwas „handgeschrieben“ groß */
+h1, .ion-text-title { font-weight: 700; letter-spacing: .2px; }
+h1 { font-size: 2.1rem; }
+h2 { font-size: 1.7rem; }
+h3 { font-size: 1.35rem; }

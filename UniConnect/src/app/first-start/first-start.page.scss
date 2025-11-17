@@ -1,0 +1,10 @@
+.book {
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .06);
+  overflow: hidden;
+}
+
+ion-item + ion-item {
+  --inner-padding-top: 8px;
+  --inner-padding-bottom: 8px;
+}

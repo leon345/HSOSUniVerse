@@ -1,0 +1,91 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Dein Freundebuch</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-list lines="full" class="book">
+    <ion-item>
+      <ion-label position="stacked">Name *</ion-label>
+      <ion-input
+        [formControl]="form.controls.displayName"
+        placeholder="Wie sollen dich andere sehen?"
+        [counter]="true" maxlength="40" [clearInput]="true">
+      </ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Über mich</ion-label>
+      <ion-textarea
+        [formControl]="form.controls.bio"
+        auto-grow="true"
+        placeholder="Ein Satz über dich"
+        maxlength="200">
+      </ion-textarea>
+    </ion-item>
+    <ion-item>
+      <ion-label position="stacked">Profilbild-URL</ion-label>
+      <ion-input
+        [formControl]="form.controls.avatarUrl"
+        inputmode="url"
+        placeholder="https://…">
+      </ion-input>
+      <ion-note color="medium">
+        http(s)-URL. Wenn leer, wird (falls vorhanden) der GitHub-Avatar genutzt.
+      </ion-note>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Song des Tages (Spotify-Link)</ion-label>
+      <ion-input
+        [formControl]="form.controls.spotifyUrl"
+        placeholder="https://open.spotify.com/…"
+        inputmode="url">
+      </ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Ein Link deiner Wahl</ion-label>
+      <ion-input
+        [formControl]="form.controls.linkUrl"
+        placeholder="https://…"
+        inputmode="url">
+      </ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Titel deiner aktuellen Side-Quest?</ion-label>
+      <ion-input
+        [formControl]="form.controls.sideQuestTitle"
+        placeholder="hehe">
+      </ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Aktuelles Lieblingswort</ion-label>
+      <ion-input
+        [formControl]="form.controls.favoriteWord"
+        placeholder="z. B. fluffig">
+      </ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Empfehlungen?</ion-label>
+      <ion-textarea
+        [formControl]="form.controls.recommendations"
+        auto-grow="true"
+        maxlength="300"
+        placeholder="Serien, Spiele, Weisheiten …">
+      </ion-textarea>
+    </ion-item>
+  </ion-list>
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+    <ion-button expand="block" color="primary" (click)="save()" [disabled]="saving">
+      {{ saving ? 'Speichere…' : 'Speichern & Los geht’s' }}
+    </ion-button>
+  </ion-toolbar>
+</ion-footer>

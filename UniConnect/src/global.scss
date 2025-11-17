@@ -1,0 +1,303 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Put style rules here that you want to apply globally. These styles are for
+ * the entire app and not just one component. Additionally, this file can be
+ * used as an entry point to import other CSS/Sass files to be included in the
+ * output CSS.
+ * For more information on global stylesheets, visit the documentation:
+ * https://ionicframework.com/docs/layout/global-stylesheets
+ */
+
+/* Core CSS required for Ionic components to work properly */
+@import 'leaflet/dist/leaflet.css';
+@import "@ionic/angular/css/core.css";
+
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils that can be commented out */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+@import url('swiper/css');
+@import url('swiper/css/effect-flip');
+@import url('swiper/css/navigation');
+@import url('swiper/css/pagination');
+
+
+/**
+ * Ionic Dark Mode
+ * -----------------------------------------------------
+ * For more info, please see:
+ * https://ionicframework.com/docs/theming/dark-mode
+ */
+
+//Kein Dark Mode!
+/* @import "@ionic/angular/css/palettes/dark.always.css"; */
+/* @import "@ionic/angular/css/palettes/dark.class.css"; */
+/*@import '@ionic/angular/css/palettes/dark.system.css'; */
+
+/* 2000er-Papier-Hintergrund – */
+html, body, ion-app, ion-content {
+  background:
+    radial-gradient(circle at 20% -10%, #f2fff3 0, #ffffff 60%);
+}
+
+/* --- Mobile Safari/WebView fix: avoid background-attachment: fixed issues --- */
+ion-content {
+  background:
+    radial-gradient(circle at 20% -10%, #f2fff3 0, #ffffff 60%);
+  background-attachment: scroll !important;
+}
+
+/* Entfernt das weiße Kästchen bei euren Profil-Markern */
+.leaflet-marker-pane .leaflet-div-icon.profile-marker {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* sanfte Übergänge */
+* { transition: color .15s ease, background-color .15s ease, border-color .15s ease; }
+
+/* Headline-Sticker (überschrift mit Klebe-Look) */
+.sticker-title {
+  display: inline-block;
+  padding: 6px 12px;
+  background: var(--ion-color-warning);
+  border-radius: 14px;
+  border: 2px dashed #ffd27c;
+  box-shadow: 0 6px 20px rgba(253,230,138,.35);
+  transform: rotate(-1.5deg);
+}
+
+/* Freundebuch-Karten – wie kleine, eingeklebte Seiten */
+.friendbook-card {
+  background: var(--friendbook-card-bg);
+  border: 2px dashed var(--friendbook-card-border);
+  border-radius: 22px;
+  box-shadow: var(--friendbook-shadow);
+  padding: 16px;
+  position: relative;
+}
+
+.friendbook-card::after {
+  /* kleiner Stern-Sticker */
+  content: "★";
+  position: absolute;
+  top: -12px; right: -12px;
+  background: #fde68a;
+  color: #6b4e00;
+  border-radius: 50%;
+  width: 34px; height: 34px;
+  display: grid; place-items: center;
+  font-size: 18px;
+  box-shadow: 0 8px 18px rgba(253,230,138,.45);
+  transform: rotate(-12deg);
+  pointer-events: none;
+}
+
+/* Flip-Card Effekt für Freundebuch-Seiten */
+.flip { perspective: 1200px; }
+.flip-inner { transform-style: preserve-3d; transition: transform .7s; }
+.flip:hover .flip-inner { transform: rotateY(180deg); }
+.flip-front, .flip-back { backface-visibility: hidden; border-radius: 22px; }
+.flip-back { transform: rotateY(180deg); }
+
+/* Buttons rund & fluffig */
+ion-button {
+  --border-radius: 999px;
+  --box-shadow: 0 8px 20px rgba(0,0,0,.08);
+  font-weight: 700;
+}
+
+.friendbook-card ion-item,
+.friendbook-list ion-item,
+.underlined-input ion-item {
+  --border-radius: 16px;
+  --background: #fff;
+  border: 2px dashed #cfe9c8;
+  margin: 8px 0;
+}
+
+
+/* Tab-Bar: pastellig + dezente obere Linie */
+ion-tab-bar {
+  --background: var(--ion-color-light);
+  --color: #72808a;
+  --color-selected: var(--ion-color-primary);
+  border-top: 2px dashed #cfe9c8;
+}
+
+ion-toolbar {
+  --background: linear-gradient(180deg, var(--ion-color-primary) 0%, #8fd66a 100%);
+  --color: #fff;
+  box-shadow: 0 6px 18px rgba(111, 191, 73, .35);
+}
+
+/* Helper: Section mit dezentem Linienpapier */
+.paper {
+  background:
+    repeating-linear-gradient(#ffffff, #ffffff 27px, #fbb181 28px);
+  border-radius: 18px;
+  border: 2px dashed #ed6f07;
+  padding: 16px;
+}
+
+
+/* MLKit (native) sichtbar machen: WebView transparent, solange gescannt wird */
+body.scanner-active,
+body.scanner-active ion-app,
+body.scanner-active ion-content {
+  --ion-background-color: transparent;
+  --background: transparent !important;
+  background: transparent !important;
+}
+body.scanner-active ion-content::part(background) {
+  background: transparent !important;
+}
+
+/* Normale UI ausblenden, damit nichts drüber liegt */
+body.scanner-active .friendbook-controls,
+body.scanner-active .book,
+body.scanner-active .friendbook-card {
+  display: none !important;
+}
+
+
+/* Web-Video soll sichtbar sein */
+video {
+  display: block;
+}
+
+
+/* Aufkleber-Avatar mit Outline */
+.avatar-sticker {
+  width: 64px;
+  border: 3px solid #fff;
+  box-shadow: 0 8px 18px rgba(0,0,0,.12), 0 0 0 3px var(--ion-color-secondary);
+  object-fit: cover;
+}
+
+/* Liniertes Notizpapier für ganze Bereiche */
+.friendbook-list {
+  background:
+    repeating-linear-gradient(0deg, #ffffff 0 44px, rgba(153,201,255,.18) 45px);
+  border-radius: 16px;
+  border: 2px dashed #cfe9c8;
+  padding: 8px;
+  box-shadow: var(--friendbook-shadow);
+}
+
+/* Mini-Badges wie Aufkleber */
+.badge-pill {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-weight: 700;
+  font-size: 12px;
+  background: #fff;
+  border: 2px dashed #cfe9c8;
+}
+
+/* Handschrift-Überschrift mit Marker-Unterlegung */
+.section-title.hand {
+  font-family: "Caveat","Patrick Hand", cursive;
+  font-size: 20px;
+  margin: 16px 0 6px;
+  display: inline-block;
+  background: linear-gradient(to bottom, transparent 70%, rgba(255,211,110,.45) 0);
+  padding: 0 6px;
+  border-radius: 6px;
+}
+//ios zurueck Button immer weiß
+ion-header ion-back-button {
+  color: #fff;
+}
+
+/*
+:root { --app-bg: radial-gradient(circle at 20% -10%, #f2fff3 0, #ffffff 60%); }
+
+html, body, ion-app, ion-content { background: var(--app-bg); }
+ion-content { background: var(--app-bg); background-attachment: scroll !important; }
+
+.leaflet-marker-pane .leaflet-div-icon.profile-marker { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+
+button, ion-button, a, ion-item, ion-card, ion-tab-bar, ion-toolbar {
+  transition: color .15s ease, background-color .15s ease, border-color .15s ease, box-shadow .2s ease, transform .06s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+.sticker-title {
+  display: inline-block; padding: 6px 12px; background: var(--ion-color-warning);
+  border-radius: 14px; border: 2px dashed #ffd27c; box-shadow: 0 6px 20px rgba(253,230,138,.35);
+  transform: rotate(-1.5deg);
+}
+
+.friendbook-card {
+  background: var(--friendbook-card-bg);
+  border: 2px dashed var(--friendbook-card-border);
+  border-radius: 22px; box-shadow: var(--friendbook-shadow); padding: 16px; position: relative;
+}
+.friendbook-card::after {
+  content: "★"; position: absolute; top: -12px; right: -12px; width: 34px; height: 34px;
+  display: grid; place-items: center; border-radius: 50%;
+  background: #fde68a; color: #6b4e00; font-size: 18px;
+  box-shadow: 0 8px 18px rgba(253,230,138,.45); transform: rotate(-12deg); pointer-events: none;
+}
+
+ion-button { --border-radius: 999px; --box-shadow: 0 8px 20px rgba(0,0,0,.08); font-weight: 700; }
+
+.friendbook-card ion-item,
+.friendbook-list ion-item,
+.underlined-input ion-item {
+  --border-radius: 16px; --background: #fff; border: 2px dashed #cfe9c8; margin: 8px 0;
+}
+
+ion-tab-bar { --background: var(--ion-color-light); --color: #72808a; --color-selected: var(--ion-color-primary); border-top: 2px dashed #cfe9c8; }
+ion-toolbar { --background: linear-gradient(180deg, var(--ion-color-primary) 0%, #8fd66a 100%); --color: #fff; box-shadow: 0 6px 18px rgba(111,191,73,.35); }
+
+.paper {
+  background: repeating-linear-gradient(#ffffff, #ffffff 27px, #e8f7ea 28px);
+  border-radius: 18px; border: 2px dashed #cfe9c8; padding: 16px;
+}
+
+body.scanner-active, body.scanner-active ion-app, body.scanner-active ion-content {
+  --ion-background-color: transparent; --background: transparent !important; background: transparent !important;
+}
+body.scanner-active ion-content::part(background) { background: transparent !important; }
+body.scanner-active .friendbook-controls, body.scanner-active .book, body.scanner-active .friendbook-card { display: none !important; }
+
+video { display: block; }
+
+.avatar-sticker { width: 64px; border: 3px solid #fff; box-shadow: 0 8px 18px rgba(0,0,0,.12), 0 0 0 3px var(--ion-color-secondary); object-fit: cover; }
+.friendbook-list {
+  background: repeating-linear-gradient(0deg, #ffffff 0 44px, rgba(153,201,255,.18) 45px);
+  border-radius: 16px; border: 2px dashed #cfe9c8; padding: 8px; box-shadow: var(--friendbook-shadow);
+}
+.badge-pill {
+  display: inline-block; border-radius: 999px; padding: 4px 10px; font-weight: 700; font-size: 12px;
+  background: #fff; border: 2px dashed #cfe9c8;
+}
+.section-title.hand {
+  font-family: "Caveat","Patrick Hand", cursive; font-size: 20px; margin: 16px 0 6px;
+  display: inline-block; background: linear-gradient(to bottom, transparent 70%, rgba(255,211,110,.45) 0);
+  padding: 0 6px; border-radius: 6px;
+}
+
+.flip { perspective: 1200px; }
+.flip-inner { transform-style: preserve-3d; transition: transform .7s; }
+.flip:hover .flip-inner { transform: rotateY(180deg); }
+.flip-front, .flip-back { backface-visibility: hidden; border-radius: 22px; }
+.flip-back { transform: rotateY(180deg); }
+*/
