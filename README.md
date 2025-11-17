@@ -1,5 +1,5 @@
 # UniVerse
-Ein Projekt in Angular und Ionic von Kim Tuyen La und Leon Seeger für die Lehrveranstaltung „Computergrafik” im Sommersemester 2025 an der Hochschule Osnabrück.
+Ein Projekt in Angular und Ionic von Kim Tuyen La und Leon Seeger für die Lehrveranstaltung „Webanwendungen” im Sommersemester 2025 an der Hochschule Osnabrück.
 ## Beschreibung
 UniVerse ist eine mobile App, die digitale Vernetzung nicht als Ersatz, sondern als Brücke zu echten Begegnungen versteht und spontane Treffen und Interaktionen im Alltag aktiv unterstützt. NutzerInnen können persönliche Profile anlegen, sich unkompliziert über QR-Codes miteinander vernetzen und mithilfe von der Karte, den Standortinformationen und der Statusmeldungen spontane Aktivitäten organisieren, sodass Freunde in der Nähe direkt teilnehmen können. Unter Verwendung moderner Webtechnologien wie Ionic, Angular und Capacitor wurde eine native Anwendung entwickelt, die nicht nur die vorgegebenen Anforderungen erfüllt, sondern auch einen praktischen Mehrwert für den sozialen Alltag bietet.
 ## Screenshot
